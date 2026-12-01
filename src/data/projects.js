@@ -1,3 +1,5 @@
+import skynetDashboard from "../assets/images/evidence/skynet-world-cup/dashboard.png";
+import skynetArchitecture from "../assets/images/evidence/skynet-world-cup/architecture.png";
 import skynetCover from "../assets/images/evidence/skynet-world-cup/cover.svg";
 import skynetProof from "../assets/images/evidence/skynet-world-cup/results.svg";
 import finanzasPerfil from "../assets/images/FinanzasPerfil.png";
@@ -295,6 +297,8 @@ export const projects = [
     },
     features: ["Historial del Mundial, con prórroga y penales separados en la ficha del torneo.", "Comparación de modelos y reporte de evaluación.", "Laboratorio de probabilidades y diagrama técnico."],
     evidenceGallery: [
+      { src: skynetDashboard, type: "real", title: "Tablero del Mundial", alt: "Captura del tablero de Skynet con resultados del Mundial 2026", caption: "Versión publicada en Vercel, con el resultado retrospectivo y el historial del Mundial." },
+      { src: skynetArchitecture, type: "real", title: "Arquitectura de datos", alt: "Captura del diagrama de arquitectura que conecta Python, el archivo JSON y Next.js", caption: "Recorrido del dato desde el cotejo con FIFA y el entrenamiento hasta la publicación." },
       { src: skynetProof, type: "real", title: "Resultado reproducible", alt: "Gráfico: modelo 61 de 104 aciertos frente a 46 de 104", caption: "Gráfico del informe reproducible, no captura de pantalla. La evaluación mide resultados a los 90 minutos." },
     ],
     evidence: ["Marcadores cotejados con informes de FIFA", "Código y metodología del experimento", "Demo en Vercel"],
