@@ -1,8 +1,5 @@
-import skynetImg from "../assets/images/SkynetPerfil.png";
-import skynetMain from "../assets/images/Skynet.png";
-import skynetImg1 from "../assets/images/Skynet1.png";
-import skynetImg2 from "../assets/images/Skynet2.png";
-import skynetImg3 from "../assets/images/Skynet3.png";
+import skynetCover from "../assets/images/evidence/skynet-world-cup/cover.svg";
+import skynetProof from "../assets/images/evidence/skynet-world-cup/results.svg";
 import finanzasPerfil from "../assets/images/FinanzasPerfil.png";
 import finanzas1 from "../assets/images/Finanzas1.png";
 import finanzas2 from "../assets/images/Finanzas2.png";
@@ -269,30 +266,41 @@ export const projects = [
   {
     id: "skynet-quant",
     order: 5,
-    name: "Skynet Quant — Analítica deportiva auditable",
+    name: "Skynet Quant · Analítica del Mundial 2026",
     shortName: "Skynet Quant",
-    status: "Laboratorio funcional",
-    category: "Machine Learning",
-    eyebrow: "Modelado cuantitativo",
-    priorityLabel: "ML aplicado",
-    description: "Laboratorio que compara probabilidades, registra predicciones y contrasta cada resultado con evidencia visual.",
-    longDescription: "Integra históricos, modelos Poisson y clasificadores. No publica porcentajes de precisión hasta completar una auditoría reproducible.",
-    technologies: ["Python", "Streamlit", "scikit-learn", "SQLite", "Pandas"],
-    image: skynetImg,
-    github: "https://github.com/LuisRomero20/skynet-quant-platform",
-    demo: "https://skynet-quant-platform-ad5w7seuajetmp7mcnsip4.streamlit.app/",
-    summaryFacts: { Ensamble: "Poisson + ML", Evidencia: "Capturas reales", Métricas: "Auditoría pendiente" },
-    context: { problem: "El análisis manual hacía difícil repetir criterios.", solution: "Flujo de preparación, modelado, registro y publicación.", impact: "Exploración más rápida sin afirmar precisión no revalidada." },
-    features: ["Preparación de históricos.", "Comparación de modelos.", "Registro de predicción y resultado.", "Interfaz Streamlit."],
+    status: "Caso reproducible",
+    category: "Data Engineering",
+    eyebrow: "Fútbol internacional · Arquitectura reutilizable",
+    priorityLabel: "Demo interactiva",
+    description: "104 partidos del Mundial 2026 cotejados con reportes de FIFA, más un tablero y una evaluación retrospectiva reproducible.",
+    longDescription: "Skynet separa la preparación de datos en Python de la exploración en Next.js. El Mundial 2026 es el caso de referencia para una arquitectura que se puede adaptar a otros deportes.",
+    technologies: ["Python", "TypeScript", "Next.js", "JSON", "Vercel"],
+    image: skynetCover,
+    github: "https://github.com/LuisRomero20/skynet-quant-platform/tree/portfolio/world-cup-2026-verified",
+    demo: "https://skynet-quant-platform.vercel.app/",
+    summaryFacts: { Caso: "104 partidos · 48 selecciones", Resultado: "61/104 a los 90 minutos", Arquitectura: "Python → JSON → Next.js" },
+    context: {
+      problem: "Explorar partidos y evaluar probabilidades sin mezclar observaciones futuras con el entrenamiento.",
+      solution: "Cotejar el torneo, entrenar con datos anteriores y exportar los resultados a un tablero que no depende de una base de datos en ejecución.",
+      impact: "En el caso retrospectivo, el modelo acertó 61/104 frente a 46/104 del referente de frecuencias históricas. No es una garantía para otros torneos.",
+    },
+    architectureDiagram: {
+      title: "Procesamiento de datos separado de la aplicación web.",
+      lanes: [{ label: "Flujo de publicación", stages: [
+        { label: "Procesar", status: "implemented", description: "Cotejo de marcadores y entrenamiento con un corte previo al torneo.", technology: "Python" },
+        { label: "Exportar", status: "implemented", description: "Partidos, probabilidades y métricas con sus fuentes.", technology: "JSON reproducible" },
+        { label: "Explorar", status: "implemented", description: "Tablero, API de lectura, evaluación y laboratorio de escenarios.", technology: "Next.js en Vercel" },
+      ] }],
+      note: "La aplicación no consulta una base de datos ni reentrena el modelo al abrirla.",
+    },
+    features: ["Historial del Mundial, con prórroga y penales separados en la ficha del torneo.", "Comparación de modelos y reporte de evaluación.", "Laboratorio de probabilidades y diagrama técnico."],
     evidenceGallery: [
-      { src: skynetMain, type: "real", title: "Vista principal", alt: "Panel principal de Skynet Quant", caption: "Interfaz existente del laboratorio." },
-      { src: skynetImg1, type: "real", title: "Históricos", alt: "Módulo histórico de Skynet", caption: "Análisis histórico." },
-      { src: skynetImg2, type: "real", title: "Seguimiento", alt: "Seguimiento de Skynet", caption: "Registro de resultados." },
-      { src: skynetImg3, type: "real", title: "Comparación", alt: "Comparación en Skynet", caption: "Vista comparativa." },
+      { src: skynetProof, type: "real", title: "Resultado reproducible", alt: "Gráfico: modelo 61 de 104 aciertos frente a 46 de 104", caption: "Gráfico del informe reproducible, no captura de pantalla. La evaluación mide resultados a los 90 minutos." },
     ],
-    evidence: ["Repositorio", "Demo", "Capturas"],
+    evidence: ["Marcadores cotejados con informes de FIFA", "Código y metodología del experimento", "Demo en Vercel"],
+    statusNote: "Cotejo independiente, no certificación de FIFA. El modelo no vio el Mundial durante el entrenamiento ni la selección. El histórico previo no se auditó partido por partido.",
     client: "Proyecto personal",
-    date: "En evolución",
+    date: "2026",
     featured: true,
   },
   {
